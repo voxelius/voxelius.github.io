@@ -1,0 +1,20 @@
+base_url = "https://voxelius.github.io"
+title = "Voxelius"
+description = "A sandbox voxel game and engine written in C++23"
+default_language = "en"
+
+compile_sass = true
+minify_html = true
+build_search_index = false
+
+[markdown.highlighting]
+light_theme = "github-light"
+dark_theme = "github-dark"
+
+[extra]
+docs_url = "https://voxelius.github.io/docs/"
+github_url = "https://github.com/voxelius/voxelius"
+releases_url = "https://github.com/voxelius/voxelius/releases"
+issues_url = "https://github.com/voxelius/voxelius/issues"
+contributing_url = "https://voxelius.github.io/docs/engine/contributing.html"
+code_style_url = "https://voxelius.github.io/docs/engine/code-style.html"

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+{% set here = current_path | default(value="") %}
+<html lang="{{ lang | default(value='en') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}{{ config.title }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ config.description }}{% endblock %}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ current_url | default(value=config.base_url) }}">
+  <link rel="icon" href="{{ get_url(path='favicon.ico') }}" sizes="any">
+  <link rel="icon" type="image/png" href="{{ get_url(path='favicon.png') }}">
+  <link rel="stylesheet" href="{{ get_url(path='main.css') }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='news/atom.xml') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell site-header__inner">
+    <a class="site-header__brand" href="{{ config.base_url }}/">voxelius</a>
+    <nav class="site-header__nav">
+      <a class="site-header__link{% if here is starting_with('/news') %} is-active{% endif %}" href="{{ get_url(path='news') }}">news</a>
+      <a class="site-header__link{% if here is starting_with('/about') %} is-active{% endif %}" href="{{ get_url(path='about') }}">about</a>
+      <a class="site-header__link" href="{{ config.extra.releases_url }}">downloads</a>
+      <a class="site-header__link" href="{{ config.extra.docs_url }}">docs</a>
+      <a class="site-header__link" href="{{ config.extra.github_url }}">github</a>
+    </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell site-footer__inner">
+    <p class="site-footer__line">
+      Voxelius is free software under the BSD 3-Clause license.
+      The project lives on <a href="{{ config.extra.github_url }}">GitHub</a>.
+    </p>
+    <p class="site-footer__line">
+      <a href="{{ config.extra.docs_url }}">Documentation</a>
+      <span class="site-footer__dot">·</span>
+      <a href="{{ get_url(path='news/atom.xml') }}">RSS</a>
+      <span class="site-footer__dot">·</span>
+      <a href="{{ config.extra.issues_url }}">Issues</a>
+    </p>
+    </div>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>
