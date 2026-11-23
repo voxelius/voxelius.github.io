@@ -1,0 +1,28 @@
+{% if config.extra.giscus.enabled %}
+  {% if page.extra.comments | default(value=true) %}
+<section class="comments" aria-label="Comments">
+  {# A custom theme is a stylesheet that the giscus iframe loads over https. A serve over http cannot load it. #}
+  <script
+    src="https://giscus.app/client.js"
+    data-repo="{{ config.extra.giscus.repo }}"
+    data-repo-id="{{ config.extra.giscus.repo_id }}"
+    data-category="{{ config.extra.giscus.category }}"
+    data-category-id="{{ config.extra.giscus.category_id }}"
+    data-mapping="{{ config.extra.giscus.mapping | default(value='pathname') }}"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="bottom"
+    {% if config.base_url is starting_with("https") %}
+    data-theme="{{ get_url(path='giscus.css') }}"
+    {% else %}
+    data-theme="{{ config.extra.giscus.theme | default(value='dark') }}"
+    {% endif %}
+    data-lang="en"
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async>
+  </script>
+</section>
+  {% endif %}
+{% endif %}

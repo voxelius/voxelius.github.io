@@ -24,5 +24,7 @@
   <div class="page__body prose">
     {{ page.content | safe }}
   </div>
+
+  {% include "partials/comments.html" %}
 </article>
 {% endblock %}

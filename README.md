@@ -26,7 +26,7 @@ zola build
 |`content/about.md`|About the project, with the history|
 |`templates/`|Tera templates: `base.html`, `index.html`, `news.html`, `news-page.html`, `page.html`, `section.html`|
 |`sass/main.scss`|The only stylesheet. Zola compiles it to `main.css`|
-|`static/`|Hero slides, favicon, font and the history screenshots|
+|`static/`|Hero slides, favicon, font, the history screenshots and the giscus theme|
 
 ## Adding a post
 

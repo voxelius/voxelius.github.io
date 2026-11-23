@@ -18,3 +18,12 @@ releases_url = "https://github.com/voxelius/voxelius/releases"
 issues_url = "https://github.com/voxelius/voxelius/issues"
 contributing_url = "https://voxelius.github.io/docs/engine/contributing.html"
 code_style_url = "https://voxelius.github.io/docs/engine/code-style.html"
+
+[extra.giscus]
+enabled = true
+repo = "voxelius/voxelius.github.io"
+repo_id = "R_kgDOV4f0sw"
+category = "Comments"
+category_id = "DIC_kwDOV4f0s84DLyBO"
+mapping = "pathname"
+theme = "dark" # Fallback for a local serve over http, which cannot load the custom theme over https

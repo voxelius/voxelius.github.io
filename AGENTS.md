@@ -90,6 +90,8 @@ The look is one dark theme with a green accent, and the pixel font is reserved f
 - The hero is a band, not a full screen. It keeps the slideshow behind a gradient, and the text sits at the bottom left.
 - Do not put a blur on the hero image. The screenshots are soft already.
 - Extend `sass/main.scss`. Do not add a second stylesheet or inline styles for a page.
+- The comment widget uses `static/giscus.css`. Keep its palette in step with `sass/main.scss`, and set the theme by hand: a
+  custom giscus theme is a stylesheet that the iframe loads over https, so a local serve falls back to the preset.
 - The slides are `static/slides/slide-00.png` to `slide-08.png`, and the template loops over all nine. Replacing a screenshot means
   writing a file with the same name and size.
 - The history screenshots in `static/history/` belong to the about page. Do not take images from the private `voxelius/media`

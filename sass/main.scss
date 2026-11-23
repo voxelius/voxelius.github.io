@@ -576,6 +576,17 @@ img {
   border-top: 1px solid var(--line);
 }
 
+.comments {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.comments iframe {
+  width: 100%;
+  border: 0;
+}
+
 .pager {
   display: flex;
   align-items: center;
