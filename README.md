@@ -38,13 +38,11 @@ title = "..."
 date = 2026-11-23
 slug = "short-slug"
 description = "One sentence for the card and the feed."
-
-[extra]
 authors = ["untodesu"]
 +++
 ```
 
-The `authors` list is optional. It shows on the news card and in the header of the post. Add a second name and the
+The `authors` list is optional. It shows on the news card, in the header of the post and in the feed. Add a second name and the
 card reads `untodesu, someone`.
 
 The post appears on the front page as one of the three latest entries, in the news section, and in `/news/atom.xml`.

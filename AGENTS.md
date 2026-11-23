@@ -34,12 +34,14 @@ The site is built with Zola 0.22.1 and published at <https://voxelius.github.io/
 |`content/_index.md`|Front page. The hero and the news column are in `templates/index.html`|
 |`content/news/`|News posts. One Markdown file per post|
 |`content/about.md`|The about page, with the history|
-|`templates/`|Tera templates. `base.html` holds the page shell and `macros.html` the news card|
+|`templates/`|Tera templates. `base.html` holds the page shell, `macros.html` the news card and `atom.xml` the feed|
 |`sass/main.scss`|The only stylesheet. Zola compiles it to `main.css`|
 |`static/`|Hero slides, favicon, font and the history screenshots|
 |`public/`|Generated site. Git ignores it|
 
 - The front page shows the three latest posts, the news section lists all of them, and `/news/atom.xml` is the feed.
+- The feed template adds the section subtitle, the author and the summary. A page carries `authors` as a native field, not
+  under `[extra]`, so the feed reads it.
 - A post is `content/news/YYYY-MM-DD-slug.md`. Its file name orders the file, and the `slug` field sets the URL.
 - An image sits under `static/` and is linked by an absolute path, because Zola does not copy page assets.
 - The documentation has its own site under `/docs/`. This repository links to it and never repeats it.
@@ -67,14 +69,12 @@ title = "..."
 date = 2026-11-23
 slug = "short-slug"
 description = "One sentence for the card and the feed."
-
-[extra]
 authors = ["untodesu"]
 +++
 ```
 
 - `description` is the card summary and the feed entry. Write it as a standfirst, not as a repeat of the first paragraph.
-- `[extra] authors` is a list of names. It shows on the news card and in the header of the post. The field is optional.
+- `authors` is a list of names. It shows on the news card, in the header of the post and in the feed. The field is optional.
 - A date in the future keeps the post out of the build until that day. Use it for an announcement that has a time.
 - Write about what changed and why. Do not praise the project, and do not list features as a selling point: the about page says that the
   project is in development and then tells its history.

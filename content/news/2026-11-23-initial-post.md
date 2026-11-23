@@ -4,7 +4,6 @@ date = 2026-11-23
 slug = "documentation-site"
 description = "The great splittening"
 
-[extra]
 authors = ["untodesu"]
 +++
 

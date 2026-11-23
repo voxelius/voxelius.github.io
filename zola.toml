@@ -25,5 +25,5 @@ repo = "voxelius/voxelius.github.io"
 repo_id = "R_kgDOV4f0sw"
 category = "Comments"
 category_id = "DIC_kwDOV4f0s84DLyBO"
-mapping = "pathname"
+mapping = "og:title"
 theme = "dark" # Fallback for a local serve over http, which cannot load the custom theme over https

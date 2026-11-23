@@ -3,9 +3,9 @@
   <a class="post__link" href="{{ page.permalink }}">
     <p class="post__meta">
       <time class="post__date" datetime="{{ page.date }}">{{ page.date | date(format="%Y-%m-%d") }}</time>
-      {% if page.extra.authors %}
+      {% if page.authors %}
         <span class="post__sep">·</span>
-        <span class="post__author">{{ page.extra.authors | join(sep=", ") }}</span>
+        <span class="post__author">{{ page.authors | join(sep=", ") }}</span>
       {% endif %}
     </p>
     <h3 class="post__title">{{ page.title }}</h3>
